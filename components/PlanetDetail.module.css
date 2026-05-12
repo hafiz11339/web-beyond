@@ -1,0 +1,218 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(0, 0, 8, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: rgba(10, 10, 30, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 18px;
+    padding: 24px;
+    color: #e0e8f0;
+    font-family: 'Inter', sans-serif;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.card::-webkit-scrollbar { width: 4px; }
+.card::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 255, 0.2);
+    border-radius: 2px;
+}
+
+.close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    background: rgba(10, 10, 30, 0.8);
+    color: #00E5FF;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.close:hover {
+    background: rgba(0, 229, 255, 0.15);
+    transform: scale(1.08);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+}
+
+.emoji {
+    font-size: 30px;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.25));
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: rgba(0, 229, 255, 0.7);
+    margin: 2px 0 0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.description {
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(224, 232, 240, 0.9);
+    margin: 0 0 18px;
+}
+
+.statGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+
+.statIcon { font-size: 16px; flex-shrink: 0; }
+
+.statText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.statLabel {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(224, 232, 240, 0.45);
+    font-weight: 600;
+}
+
+.statValue {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.moonSection {
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(0, 229, 255, 0.08);
+    border-radius: 12px;
+}
+
+.moonHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.moonIcon { font-size: 22px; }
+
+.moonLabel {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(0, 229, 255, 0.65);
+    font-weight: 600;
+}
+
+.moonCount {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.moonList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.moonItem {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 50px;
+    color: rgba(224, 232, 240, 0.9);
+    letter-spacing: 0.3px;
+}
+
+.noMoons {
+    margin: 0;
+    font-size: 11px;
+    color: rgba(224, 232, 240, 0.4);
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .statGrid { grid-template-columns: 1fr; }
+}

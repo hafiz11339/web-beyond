@@ -1,0 +1,221 @@
+.titleBlock {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background: rgba(10, 10, 30, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(180, 100, 255, 0.18);
+    border-radius: 16px;
+    padding: 18px 20px;
+    color: #e0e8f0;
+    font-family: 'Inter', sans-serif;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.titleIcon {
+    font-size: 26px;
+    line-height: 1;
+    filter: drop-shadow(0 0 14px rgba(180, 100, 255, 0.6));
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: 0.4px;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: rgba(180, 100, 255, 0.7);
+    margin: 2px 0 0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+}
+
+.backLink {
+    display: inline-block;
+    font-size: 10px;
+    color: rgba(0, 229, 255, 0.7);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.backLink:hover {
+    background: rgba(0, 229, 255, 0.1);
+    border-color: rgba(0, 229, 255, 0.35);
+    color: #00E5FF;
+}
+
+.controls {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(10, 10, 30, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(180, 100, 255, 0.18);
+    border-radius: 18px;
+    padding: 18px 22px;
+    color: #e0e8f0;
+    font-family: 'Inter', sans-serif;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.controlsHeader {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.controlsLabel {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(180, 100, 255, 0.7);
+    font-weight: 600;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.dropBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(180, 100, 255, 0.08);
+    border: 1px solid rgba(180, 100, 255, 0.25);
+    border-radius: 50px;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dropBtn:hover {
+    background: rgba(180, 100, 255, 0.2);
+    border-color: rgba(180, 100, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(180, 100, 255, 0.25);
+}
+
+.dropBtn:active {
+    transform: translateY(0);
+}
+
+.btnIcon {
+    font-size: 16px;
+}
+
+.btnText {
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.statsRow {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(180, 100, 255, 0.12);
+}
+
+.stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+
+.statHighlight {
+    border-color: rgba(180, 100, 255, 0.25);
+    background: rgba(180, 100, 255, 0.07);
+}
+
+.statLabel {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(224, 232, 240, 0.5);
+    font-weight: 600;
+}
+
+.statValue {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.hint {
+    position: fixed;
+    bottom: 6px;
+    right: 14px;
+    z-index: 90;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    color: rgba(224, 232, 240, 0.3);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    .controls {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        transform: none;
+        padding: 14px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dropBtn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .titleBlock {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        padding: 14px 16px;
+    }
+}

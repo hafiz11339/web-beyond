@@ -1,0 +1,274 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-bg: #000008;
+  --color-surface: rgba(10, 10, 30, 0.75);
+  --color-accent: #00E5FF;
+  --color-gold: #FFD700;
+  --color-text: #e0e8f0;
+  --color-text-muted: rgba(224, 232, 240, 0.4);
+  --color-border: rgba(0, 229, 255, 0.12);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: rgba(0, 229, 255, 0.2);
+  color: #ffffff;
+}
+
+/* ===== Scrollbars ===== */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.3);
+}
+
+/* ===== Loading Screen ===== */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  gap: 24px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loading-screen.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-logo {
+  font-size: 48px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.loading-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(0, 229, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 1px;
+  animation: loadingProgress 2s ease-in-out infinite;
+}
+
+@keyframes loadingProgress {
+  0% {
+    width: 0%;
+    transform: translateX(0);
+  }
+
+  50% {
+    width: 60%;
+  }
+
+  100% {
+    width: 100%;
+    transform: translateX(0);
+  }
+}
+
+/* ===== Main Container ===== */
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== Canvas Wrapper ===== */
+.canvas-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ===== UI Overlay ===== */
+.ui-overlay {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.ui-overlay>* {
+  pointer-events: all;
+}
+
+/* ===== Vignette Effect ===== */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,
+      transparent 50%,
+      rgba(0, 0, 8, 0.4) 100%);
+}
+
+/* ===== Corner Decorations ===== */
+.corner-decoration {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0.2;
+}
+
+.corner-decoration::before,
+.corner-decoration::after {
+  content: '';
+  position: absolute;
+  background: var(--color-accent);
+}
+
+.corner-decoration.top-right {
+  top: 15px;
+  right: 15px;
+}
+
+.corner-decoration.top-right::before {
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 1px;
+}
+
+.corner-decoration.top-right::after {
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 20px;
+}
+
+.corner-decoration.bottom-left {
+  bottom: 15px;
+  left: 15px;
+}
+
+.corner-decoration.bottom-left::before {
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  height: 1px;
+}
+
+.corner-decoration.bottom-left::after {
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 20px;
+}
+
+/* ===== Black Hole link (main page → /blackhole) ===== */
+.blackhole-link {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(10, 10, 30, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(180, 100, 255, 0.22);
+  border-radius: 50px;
+  color: rgba(220, 200, 255, 0.9);
+  font-family: var(--font-inter);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+}
+
+.blackhole-link:hover {
+  background: rgba(180, 100, 255, 0.18);
+  border-color: rgba(180, 100, 255, 0.5);
+  color: #ffffff;
+  transform: scale(1.04);
+  box-shadow: 0 6px 24px rgba(180, 100, 255, 0.25);
+}
+
+.blackhole-link-icon {
+  font-size: 14px;
+  filter: drop-shadow(0 0 8px rgba(180, 100, 255, 0.6));
+}
+
+@media (max-width: 768px) {
+  .blackhole-link {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  .blackhole-link-text {
+    display: none;
+  }
+}
